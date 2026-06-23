@@ -4,7 +4,7 @@ A safe, CleanMyMac-style cache & junk cleaner for macOS — in a single, readabl
 bash script with **no dependencies**. It runs on the stock macOS `bash` (3.2),
 so you can read every line before you trust it with `rm`.
 
-![ShellCheck](https://github.com/USER/mac-cleanup/actions/workflows/shellcheck.yml/badge.svg)
+![ShellCheck](https://github.com/sylvaincorvaisier/mac-cleanup/actions/workflows/shellcheck.yml/badge.svg)
 
 ## Why another cleaner?
 
@@ -25,7 +25,7 @@ disk access. This is the opposite:
 ## Install
 
 ```sh
-git clone https://github.com/USER/mac-cleanup.git
+git clone https://github.com/sylvaincorvaisier/mac-cleanup.git
 cd mac-cleanup
 chmod +x mac-cleanup.sh
 ```
