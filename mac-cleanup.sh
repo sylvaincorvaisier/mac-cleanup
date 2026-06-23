@@ -47,10 +47,10 @@ done
 # Pretty output helpers
 # ----------------------------------------------------------------------------
 if [ -t 1 ]; then
-  BOLD=$'\033[1m'; DIM=$'\033[2m'; RED=$'\033[31m'; GREEN=$'\033[32m'
+  BOLD=$'\033[1m'; DIM=$'\033[2m'; GREEN=$'\033[32m'
   YELLOW=$'\033[33m'; BLUE=$'\033[34m'; RESET=$'\033[0m'
 else
-  BOLD=; DIM=; RED=; GREEN=; YELLOW=; BLUE=; RESET=
+  BOLD=; DIM=; GREEN=; YELLOW=; BLUE=; RESET=
 fi
 
 human() { # arg: size in KB -> human readable
@@ -75,11 +75,11 @@ add_cat() {
   for p in "$@"; do
     [ -e "$p" ] && out+="$p"$'\n'
   done
-  CAT_KEY[$N]="$key"
-  CAT_DESC[$N]="$desc"
-  CAT_SUDO[$N]="$sudo"
-  CAT_REVIEW[$N]="$review"
-  CAT_PATHS[$N]="$out"
+  CAT_KEY[N]="$key"
+  CAT_DESC[N]="$desc"
+  CAT_SUDO[N]="$sudo"
+  CAT_REVIEW[N]="$review"
+  CAT_PATHS[N]="$out"
   N=$((N + 1))
 }
 
@@ -227,8 +227,8 @@ while [ $i -lt $N ]; do
   paths="${CAT_PATHS[$i]}"
   kb=$(printf '%s' "$paths" | size_of)
   cnt=$(printf '%s' "$paths" | count_lines)
-  CAT_KB[$i]=$kb
-  CAT_CNT[$i]=$cnt
+  CAT_KB[i]=$kb
+  CAT_CNT[i]=$cnt
   if [ "${CAT_REVIEW[$i]}" = yes ]; then
     total_review=$((total_review + kb))
   else
