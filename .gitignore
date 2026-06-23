@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+*.swp
+*~
+.idea/
+.vscode/
+
+# Logs / scratch
+*.log
